@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityMove | Public Transport Information System</title>
+<style>
+:root{--navy:#102a43;--blue:#0877bd;--cyan:#20b8c9;--bg:#f3f7fb;--ink:#243b53;--muted:#627d98;--white:#fff;--line:#e2eaf2;--green:#15966b;--orange:#d97706;--red:#d9485f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.topbar{background:var(--navy);color:white;padding:13px max(5%,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:.3px}.brand span{color:#57d5df}.topnote{font-size:12px;color:#d9e8f5}
+nav{background:white;display:flex;gap:25px;padding:0 max(5%,calc((100% - 1180px)/2));min-height:55px;align-items:center;box-shadow:0 2px 10px #102a4310;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav a{color:#486581;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap}nav a:hover{color:var(--blue)}
+.hero{background:linear-gradient(115deg,#0b4777,#087db8 65%,#20b8c9);color:white;padding:58px max(5%,calc((100% - 1180px)/2)) 68px}
+.hero-inner{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold;color:#bceef1}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:13px 0}.hero p{max-width:620px;line-height:1.7;color:#e4f4fb;margin-bottom:24px}
+.pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:8px 13px;font-size:12px;color:white}
+.container{max-width:1180px;margin:0 auto;padding:0 22px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:-28px;position:relative}
+.stat{background:white;padding:19px;border-radius:13px;box-shadow:0 8px 24px #102a4310}.stat strong{display:block;font-size:26px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+section.content{padding:45px 0 8px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px;flex-wrap:wrap}.section-head h2{margin:0;color:var(--navy);font-size:25px}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 4px 15px #102a4308}
+.search-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#486581}.field input,.field select{width:100%;padding:13px;border:1px solid #cbd8e5;border-radius:8px;font-size:14px;color:var(--ink);background:white}
+.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:13px 19px;font-weight:700;cursor:pointer}.btn:hover{background:#075f96}.btn.secondary{background:#e8f4fb;color:#075985}.btn.small{padding:9px 12px;font-size:12px}
+.bus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.bus-card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;transition:.2s}.bus-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #102a4312}.bus-top{display:flex;justify-content:space-between;align-items:center}.bus-no{font-size:12px;font-weight:bold;color:var(--blue);background:#e8f5fc;padding:7px 10px;border-radius:7px}.arrival{font-size:23px;font-weight:800;color:var(--navy);margin:17px 0 4px}.bus-card h3{font-size:16px;margin:12px 0 7px}.muted{font-size:12px;color:var(--muted);line-height:1.6}.tag{font-size:11px;font-weight:bold;border-radius:20px;padding:6px 10px;display:inline-block}.low{background:#e1f5ed;color:#08784f}.medium{background:#fff3d7;color:#9a5b00}.high{background:#ffe5e9;color:#b4233d}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.route-table{width:100%;border-collapse:collapse;font-size:13px}.route-table th,.route-table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}.route-table th{color:#627d98;background:#f7fafc;font-size:11px;text-transform:uppercase}.route-table tr:last-child td{border-bottom:0}
+.fare-result{background:#edf8fc;border-radius:10px;padding:17px;margin-top:14px;display:none}.fare-result strong{font-size:25px;color:#075985}.alert{padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.alert:last-child{margin:0}.alert b{font-size:13px;color:var(--blue)}.alert p{margin:6px 0;font-size:13px;line-height:1.5}.alert small{color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info-card{background:white;border:1px solid var(--line);border-radius:13px;padding:20px}.info-icon{width:38px;height:38px;border-radius:10px;background:#e6f6fa;color:#0877bd;display:grid;place-items:center;font-size:20px}.info-card h3{font-size:15px;margin:14px 0 7px}.info-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.notice{background:#fff8e8;border:1px solid #f3dfad;border-radius:10px;padding:14px;color:#81540b;font-size:12px;line-height:1.6}
+footer{margin-top:55px;background:var(--navy);color:#d8e6f2;padding:30px 5%;text-align:center;font-size:12px;line-height:1.8}
+#searchStatus{font-size:12px;color:var(--muted);margin:12px 0 0}.empty{padding:25px;text-align:center;color:var(--muted);background:white;border-radius:12px}
+@media(max-width:850px){.bus-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:600px){.bus-grid,.info-grid{grid-template-columns:1fr}.search-grid{grid-template-columns:1fr}.hero{padding-top:42px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.panel{padding:16px}}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<div class="brand">CITY<span>MOVE</span> <span style="color:#d9e8f5;font-weight:400;font-size:12px">TRANSIT</span></div>
+<div class="topnote">PUBLIC TRANSPORT INFORMATION SYSTEM · SMART CITY DEMO</div>
+</div>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#journey">PLAN JOURNEY</a>
+<a href="#buses">BUS ARRIVALS</a>
+<a href="#routes">ROUTES</a>
+<a href="#fares">FARE INFO</a>
+<a href="#alerts">ALERTS</a>
+<a href="#about">ABOUT</a>
+</nav>
+
+<header class="hero" id="home">
+<div class="hero-inner">
+<div class="eyebrow">Smarter journeys · Better cities</div>
+<h1>Your city. Your route.<br>One easy journey.</h1>
+<p>Find sample bus arrival information, explore routes, check estimated fares and view passenger crowd levels from one simple transport dashboard.</p>
+<span class="pill">● Demo information system</span>
+</div>
+</header>
+
+<main class="container">
+
+<div class="stats">
+<div class="stat"><strong id="busCount">06</strong><span>Sample buses listed</span></div>
+<div class="stat"><strong>04</strong><span>Sample routes</span></div>
+<div class="stat"><strong>24/7</strong><span>Information access</span></div>
+<div class="stat"><strong>3</strong><span>Travel crowd levels</span></div>
+</div>
+
+<section class="content" id="journey">
+<div class="section-head">
+<div>
+<h2>Plan your journey</h2>
+<p>Enter your starting point and destination to find matching sample services.</p>
+</div>
+</div>
+
+<div class="panel">
+<div class="search-grid">
+<div class="field">
+<label for="from">FROM</label>
+<input id="from" list="places" placeholder="Example: Miyapur">
+</div>
+
+<div class="field">
+<label for="to">TO</label>
+<input id="to" list="places" placeholder="Example: Ameerpet">
+</div>
+
+<datalist id="places">
+<option>Secunderabad</option>
+<option>Koti</option>
+<option>Miyapur</option>
+<option>Ameerpet</option>
+<option>Mehdipatnam</option>
+<option>Lakdikapul</option>
+<option>Kukatpally</option>
+<option>Hitech City</option>
+<option>LB Nagar</option>
+<option>Dilsukhnagar</option>
+<option>Uppal</option>
+<option>Tarnaka</option>
+</datalist>
+
+<button class="btn" onclick="searchBuses()">Find buses</button>
+</div>
+<p id="searchStatus"></p>
+</div>
+</section>
+
+<section class="content" id="buses">
+<div class="section-head">
+<div>
+<h2>Upcoming bus arrivals</h2>
+<p>Example arrival estimates and passenger occupancy.</p>
+</div>
+<button class="btn secondary small" onclick="loadBuses()">↻ Refresh details</button>
+</div>
+
+<div id="busList" class="bus-grid">
+<div class="empty">Loading bus information...</div>
+</div>
+</section>
+
+<section class="content" id="routes">
+<div class="section-head">
+<div>
+<h2>Popular routes</h2>
+<p>Sample route names, stops and service frequency.</p>
+</div>
+</div>
+
+<div class="panel" style="overflow-x:auto">
+<table class="route-table">
+<thead>
+<tr>
+<th>Route</th>
+<th>Journey</th>
+<th>Important stops</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody id="routeRows">
+<tr><td colspan="4">Loading routes...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="content" id="fares">
+<div class="section-head">
+<div>
+<h2>Fare information</h2>
+<p>Estimate a sample fare for your trip.</p>
+</div>
+</div>
+
+<div class="two-col">
+<div class="panel">
+<div class="field">
+<label for="fareRoute">SELECT ROUTE</label>
+<select id="fareRoute">
+<option value="25">Route 10 · Secunderabad - Koti</option>
+<option value="35">Route 25 · Miyapur - Ameerpet</option>
+<option value="30">Route 18 · Mehdipatnam - Lakdikapul</option>
+<option value="40">Route 30 · Kukatpally - Hitech City</option>
+<option value="20">Route 42 · LB Nagar - Dilsukhnagar</option>
+<option value="25">Route 55 · Uppal - Tarnaka</option>
+</select>
+</div>
+
+<div class="field" style="margin-top:14px">
+<label for="passengers">NUMBER OF PASSENGERS</label>
+<select id="passengers">
+<option value="1">1 passenger</option>
+<option value="2">2 passengers</option>
+<option value="3">3 passengers</option>
+<option value="4">4 passengers</option>
+<option value="5">5 passengers</option>
+</select>
+</div>
+
+<button class="btn" style="margin-top:16px" onclick="calculateFare()">Calculate sample fare</button>
+
+<div class="fare-result" id="fareResult">
+Estimated total <br>
+<strong id="fareAmount">₹0</strong>
